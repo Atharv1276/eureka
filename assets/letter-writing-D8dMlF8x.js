@@ -272,4 +272,28 @@ Only two buses run on this route, every forty minutes. They are so crowded in th
 I suggest that buses run every fifteen minutes at peak hours, that electric buses be added and that the main stops get shelters and timetables. A reliable service would be safer and greener for everyone.
 I hope you will consider this request soon.
 Yours faithfully,
-Farah Khan`,tip:"Marking (5): format 1 — sender’s address, date, receiver, subject, salutation, complimentary close and name; content 2 — the present problem and its effects, a clear request, two or three practical suggestions; organisation of ideas 1 — logical paragraphs that flow; accuracy 1 — grammar, spelling and punctuation. 100–120 words."}],revision:["Layout: sender's address, date, receiver, subject, salutation, body (purpose, details, action), Yours faithfully, name.",'Complaint: product/problem, date, effect, demand. Enquiry: specific questions. Order: list with quantities, delivery, payment. Editor: problem, effects, suggestions, "kindly publish".',"Formal, polite, specific; 100–120 words; no slang or abbreviations."],mistakes:['Using an informal close such as "Yours lovingly", "Yours affectionately" or "Your friend" in a formal letter.',"Putting the subject after the salutation.","Writing an emotional or rude complaint instead of a firm, polite one."]};export{r as default};
+Farah Khan`,tip:"Marking (5): format 1 — sender’s address, date, receiver, subject, salutation, complimentary close and name; content 2 — the present problem and its effects, a clear request, two or three practical suggestions; organisation of ideas 1 — logical paragraphs that flow; accuracy 1 — grammar, spelling and punctuation. 100–120 words."},{kind:"la",marks:5,src:"Half-yearly 2026",q:'You are Aruna/Arjun, the co-curricular activities (CCA) in-charge of Saint Joseph High School, Hyderabad. You have read a newspaper advertisement for admission to a foreign languages institute. Write a letter of 100–120 words to the Director of "Lingua for All", Bangalore, making relevant enquiries.',a:`Saint Joseph High School
+Hyderabad
+12 December 2026
+The Director
+Lingua for All
+Bangalore
+Subject: Enquiry about admission to foreign language courses
+Sir/Madam,
+I have read your advertisement in The Hindu dated 10 December 2026 about admissions to foreign language courses and, as the CCA in-charge of our school, I would like some details for interested students.
+Kindly tell me which languages are offered, the duration and timings of each course, and the eligibility for school students. Please also let me know the fee structure, any concession for group admissions, and whether weekend or online classes are available. I would be grateful if you could send a prospectus and the last date for admission.
+I look forward to your early reply.
+Yours faithfully,
+Aruna
+CCA In-charge`,tip:"Enquiry letter: say where you saw the advertisement, then ask specific questions in one paragraph (courses, duration, eligibility, fees, mode, last date). Keep to the point; close with a request for a reply. Marking: format 1, content 2, organisation 1, accuracy 1."},{kind:"la",marks:5,src:"Half-yearly 2026",q:'You are Armaan/Anjali of C-63, Panvel. You have read a magazine article about underage children working in dimly lit factories, tea stalls and garages instead of going to school. Write a letter of 100–120 words to the Editor of "The Times of India", Mumbai, drawing attention to this national problem and suggesting solutions.',a:`C-63, Panvel
+12 December 2026
+The Editor
+The Times of India
+Mumbai
+Subject: Child labour, a national shame
+Sir/Madam,
+Through the columns of your esteemed newspaper, I wish to draw attention to the plight of children who work in hazardous places such as dimly lit factories, tea stalls and garages.
+Poverty forces families to send young children to earn, and these children lose their education, their health and their childhood. Many suffer injuries and breathing problems, and they remain trapped in poverty as adults.
+The government must enforce child labour laws strictly, punish employers and give poor families free schooling, meals and support for income. Citizens should report such cases to the authorities. Kindly publish this letter.
+Yours faithfully,
+Armaan`,tip:'Editor letter: open with "Through the columns of your esteemed newspaper", state the problem, give causes and effects, then give solutions (law enforcement, free education, awareness). 100–120 words.'}],revision:["Layout: sender's address, date, receiver, subject, salutation, body (purpose, details, action), Yours faithfully, name.",'Complaint: product/problem, date, effect, demand. Enquiry: specific questions. Order: list with quantities, delivery, payment. Editor: problem, effects, suggestions, "kindly publish".',"Formal, polite, specific; 100–120 words; no slang or abbreviations."],mistakes:['Using an informal close such as "Yours lovingly", "Yours affectionately" or "Your friend" in a formal letter.',"Putting the subject after the salutation.","Writing an emotional or rude complaint instead of a firm, polite one."]};export{r as default};
