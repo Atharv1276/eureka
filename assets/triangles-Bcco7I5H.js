@@ -427,26 +427,31 @@ So △ABC ~ △DEF (AA). **(1)**
 EF = 5 + 10 + 5 = 20 cm
 $\\frac{DE}{AB} = \\frac{EF}{BC} = \\frac{20}{10} = 2$
 DE = 2 × 7 = 14 cm **(1)**
-Therefore, DE = 14 cm.`,{value:14}),src:"CBSE 2026"},{...n(5,"Through the mid-point Q of side CD of a parallelogram ABCD, the line AR is drawn which meets the diagonal BD at P and BC produced at R. Prove that (i) AQ = QR (ii) PR = 2AP (iii) AP = 2PQ.",`**Figure:** parallelogram ABCD; BC produced beyond C to R; A, P, Q, R collinear with P on BD and Q the mid-point of CD.
+Therefore, DE = 14 cm.`,{value:14}),src:"CBSE 2026"},{...n(5,"Through the mid-point Q of side CD of a parallelogram ABCD, the line AR is drawn which meets the diagonal BD at P and BC produced at R. Prove that (i) AQ = QR (ii) PR = 2AP (iii) AP = 2PQ.",`**Given:** ABCD is a parallelogram and Q is the mid-point of CD. The line AQ, produced, meets BC produced at R and cuts the diagonal BD at P.
+**To prove:** (i) AQ = QR (ii) PR = 2AP (iii) AP = 2PQ
+**Proof:**
 **(i) AQ = QR**
 In △ADQ and △RCQ:
-• DQ = CQ (Q is the mid-point)
-• ∠AQD = ∠RQC (vertically opposite)
+• DQ = CQ (Q is the mid-point of CD)
+• ∠AQD = ∠RQC (vertically opposite angles)
 • ∠ADQ = ∠RCQ (alternate angles, AD ∥ BR)
-So △ADQ ≅ △RCQ (ASA), giving AQ = QR and AD = CR. **(2)**
+So △ADQ ≅ △RCQ (ASA congruence rule).
+Hence AQ = QR and AD = CR (CPCT). **(2)**
 **(ii) PR = 2AP**
-BR = BC + CR = AD + AD = 2AD
+BR = BC + CR = AD + AD = 2AD (BC = AD, opposite sides of a parallelogram)
 In △APD and △RPB:
 • ∠PAD = ∠PRB (alternate angles, AD ∥ BR)
-• ∠APD = ∠RPB (vertically opposite)
-So △APD ~ △RPB (AA). **(1)**
-Hence:
+• ∠APD = ∠RPB (vertically opposite angles)
+So △APD ~ △RPB (AA similarity criterion). **(1)**
+So their corresponding sides are proportional:
 $\\frac{AP}{PR} = \\frac{AD}{RB} = \\frac{AD}{2AD} = \\frac12$
-i.e. PR = 2AP. **(1)**
+Therefore, PR = 2AP. **(1)**
 **(iii) AP = 2PQ**
-AR = AP + PR = 3AP
-AQ = $\\frac12$AR = $\\frac32$AP
-So PQ = AQ − AP = $\\frac12$AP, i.e. AP = 2PQ.
+$AR = AP + PR = AP + 2AP = 3AP$
+From (i), Q is the mid-point of AR:
+$AQ = \\frac12 AR = \\frac32 AP$
+$PQ = AQ - AP = \\frac32 AP - AP = \\frac12 AP$
+Therefore, AP = 2PQ.
 Hence proved. **(1)**`,{tip:"The same steps prove the older version of this question: through the mid-point M of CD, BM meets AC at L and AD produced at E. △BMC ≅ △EMD gives DE = BC, so AE = 2BC, and △AEL ~ △CBL gives EL = 2BL."}),src:"CBSE 2026 (also 2024, 2023)"},{...n(5,"D is the mid-point of side BC of △ABC. E lies on AB and F on AC, and CE and BF intersect at a point O on AD. AD is produced to G such that OD = DG. Prove that (i) OBGC is a parallelogram (ii) EF ∥ BC (iii) △AEF ~ △ABC.",`**(i) OBGC is a parallelogram**
 In quadrilateral OBGC, the diagonals BC and OG bisect each other at D (BD = DC and OD = DG).
 So OBGC is a parallelogram. **(1)**
@@ -549,14 +554,18 @@ In △AMO and △DNO:
 So △AMO ~ △DNO (AA). **(1)**
 Hence $\\frac{AM}{DN} = \\frac{AO}{DO}$, so from (i):
 $\\frac{\\text{ar}(ABC)}{\\text{ar}(DBC)} = \\frac{AO}{DO}$
-Hence proved. **(1)**`),src:"CBSE 2023"},{...n(3,"D is a point on side AB of △ABC such that ∠ADC = ∠BCA. Prove that △ACB ~ △ADC. Hence find BD if AC = 8 cm and AD = 3 cm.",`**Proving △ACB ~ △ADC:**
+Hence proved. **(1)**`),src:"CBSE 2023"},{...n(3,"D is a point on side AB of △ABC such that ∠ADC = ∠BCA. Prove that △ACB ~ △ADC. Hence find BD if AC = 8 cm and AD = 3 cm.",`**(i) △ACB ~ △ADC**
+**Given:** D is a point on side AB of △ABC such that ∠ADC = ∠BCA.
+**To prove:** △ACB ~ △ADC
+**Proof:**
 In △ACB and △ADC:
 • ∠BCA = ∠CDA (given)
-• ∠A is common
-So △ACB ~ △ADC (AA). **(1)**
-**Finding BD:**
+• ∠CAB = ∠DAC (common angle)
+So △ACB ~ △ADC (AA similarity criterion). **(1)**
+**(ii) Finding BD** (AC = 8 cm, AD = 3 cm)
+Since △ACB ~ △ADC, their corresponding sides are proportional:
 $\\frac{AC}{AD} = \\frac{AB}{AC}$
-$AC^2 = AB\\cdot AD$
+$AC^2 = AB \\cdot AD$
 $64 = 3AB \\Rightarrow AB = \\frac{64}3$ cm **(1)**
 $BD = AB - AD = \\frac{64}3 - 3 = \\frac{55}3$ cm **(1)**
 Therefore, $BD = \\frac{55}3$ cm.`,{tip:"Same idea in a 2025 MCQ: in △ABC with ∠BAC = 90° and AD ⊥ BC, △ADC ~ △BAC gives $AC^2 = BC\\cdot DC$; with BC = 16 cm and DC = 4 cm, AC = 8 cm."}),src:"CBSE 2023 (also 2025)"},o(`A carrom board is a square ABCD of side 65 cm, with A and B the corners of the bottom edge and C the corner above B. A disc at P is 9 cm from edge AD and 35 cm from edge AB; Q is the foot of the perpendicular from P to AB, so PQ = 35 cm and AQ = 9 cm. The disc is struck, hits edge AB at R and goes straight into the pocket at C. Let BR = x cm, ∠PRQ = α and ∠CRB = β, and let RT be perpendicular to AB at R.

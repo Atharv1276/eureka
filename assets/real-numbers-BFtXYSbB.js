@@ -1,5 +1,5 @@
-const d=["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],h=r=>r<=2?"vsa":r===3?"sa":"la",i=(r,n,a,s,$={})=>({kind:h(n),marks:n,q:a,a:s,src:`NCERT Ex ${r}`,...$}),o=(r,n,a,s,$={})=>({kind:h(n),marks:n,q:a,a:s,src:`NCERT Example ${r}`,...$}),t=(r,n,a,s={})=>({kind:h(r),marks:r,q:n,a,src:"Board pattern",...s}),e=(r,n,a,s,$="Board pattern")=>({kind:"mcq",marks:1,q:r,choices:n,correct:a,a:s,src:$}),m=(r,n,a,s)=>({kind:"ar",marks:1,q:`**Assertion (A):** ${r}
-**Reason (R):** ${n}`,choices:d,correct:d[a],a:s,src:"Board pattern"}),c={overview:'Every whole number bigger than 1 is built by multiplying primes, and in exactly one way. This chapter states that fact (the Fundamental Theorem of Arithmetic), uses it to find HCF and LCM and to settle questions like "can $6^n$ end in 0?", and then uses it to prove that numbers such as $\\sqrt2$, $\\sqrt3$ and $3 + 2\\sqrt5$ can never be written as fractions.',weightage:'Unit I "Number Systems": 6 marks in the board paper (typically one MCQ/A–R, one 2-mark and one 3-mark question; irrationality proofs are the most frequent 3-marker).',mustKnow:["Definitions: prime, composite, co-prime, rational and irrational numbers.",'Statement of the Fundamental Theorem of Arithmetic (FTA), word for word, and what "unique" means.',"Prime factorisation by factor tree or repeated division, written with powers.","HCF and LCM by prime factorisation; $\\text{HCF}\\times\\text{LCM} = a\\times b$ for two numbers only.",'Word problems: recognise when to use HCF ("greatest that divides", "maximum number in each row") and LCM ("least that is divisible by", "meet/ring together again").',"Using FTA to show a number like $6^n$ or $4^n$ can never end in 0, and that expressions like $7\\times11\\times13 + 13$ are composite.","Theorem: if a prime p divides $a^2$, then p divides a (with its proof).","Proof that $\\sqrt2$, $\\sqrt3$, $\\sqrt5$ (any $\\sqrt p$, p prime) are irrational, by contradiction.","Proofs for $a + b\\sqrt p$, $b\\sqrt p$, $\\frac1{\\sqrt p}$ type numbers, using the known irrationality of $\\sqrt p$."],blocks:[{k:"tip",t:`**Board scope (CBSE 2026-27 syllabus):** two things are examined: the Fundamental Theorem of Arithmetic (statement, prime factorisation, HCF and LCM, and reasoning such as "can $6^n$ end in 0?") and proofs that numbers like $\\sqrt2$, $\\sqrt3$, $\\sqrt5$ and $3 + 2\\sqrt5$ are irrational. Euclid's division lemma and algorithm, decimal expansions of rationals (terminating/recurring) and "square of any integer is of the form $5q + r$" type division-lemma proofs are not in the syllabus, so they are left out.`},{k:"h",t:"1. The number system you already know"},{k:"table",head:["Set","Symbol","Members","Example"],rows:[["Natural numbers","$\\mathbb N$","1, 2, 3, …","7"],["Whole numbers","$\\mathbb W$","0, 1, 2, 3, …","0"],["Integers","$\\mathbb Z$","…, −2, −1, 0, 1, 2, …","−5"],["Rational numbers","$\\mathbb Q$","$\\frac pq$, p and q integers, $q \\ne 0$","$\\frac{-3}{4}$, 0.25, $0.\\overline{3}$"],["Irrational numbers","—","cannot be written as $\\frac pq$","$\\sqrt2$, $\\pi$, $\\sqrt3 + 1$"],["Real numbers","$\\mathbb R$","all rational and irrational numbers","every point on the number line"]]},{k:"p",t:"Every natural number is a whole number, every whole number is an integer, every integer is rational, and rational and irrational numbers together make up the real numbers."},{k:"def",term:"Prime number",t:"A natural number greater than 1 whose only factors are 1 and itself (exactly two factors). 2 is the only even prime."},{k:"def",term:"Composite number",t:"A natural number greater than 1 that has at least one factor other than 1 and itself. 1 is neither prime nor composite; 4 is the smallest composite number."},{k:"def",term:"Co-prime numbers",t:"Two numbers whose only common factor is 1 (HCF = 1), e.g. 8 and 15. They need not be primes themselves."},{k:"h",t:"2. The Fundamental Theorem of Arithmetic"},{k:"p",t:"Take any composite number and keep breaking it into smaller factors until every factor is prime: $3000 = 3\\times1000 = 3\\times2\\times500 = \\dots = 2^3\\times3\\times5^3$. However you start, you always end with the same primes, each used the same number of times. This is the key fact of the chapter."},{k:"law",name:"Theorem 1.1 (Fundamental Theorem of Arithmetic)",t:"Every composite number can be expressed (factorised) as a product of primes, and this factorisation is unique, apart from the order in which the prime factors occur."},{k:"p",t:'**What "unique" means:** $2\\times3\\times5$ and $5\\times2\\times3$ are the same factorisation written in a different order. We usually write the primes in increasing order with powers: $x = p_1^{a_1}p_2^{a_2}\\cdots p_n^{a_n}$, $p_1 < p_2 < \\dots < p_n$. No other set of primes multiplies to give $x$.'},{k:"p",t:"**Method 1: factor tree.** Split the number into two factors, then split each factor again until only primes remain at the ends of the branches. **Method 2: repeated division (ladder).** Divide by 2 as long as possible, then by 3, then 5, 7, 11, … Stop when the quotient is 1. Both give the same answer."},{k:"derive",title:"Worked: prime factorisation of 3825 by repeated division",steps:["$3825 \\div 3 = 1275$; $1275 \\div 3 = 425$ (3825 is odd, so start with 3; its digit sum 18 is divisible by 9).","$425 \\div 5 = 85$; $85 \\div 5 = 17$; 17 is prime.","So $3825 = 3\\times3\\times5\\times5\\times17 = 3^2\\times5^2\\times17$."]},{k:"tip",t:"Divisibility tests speed things up: 2 (last digit even), 3 (digit sum divisible by 3), 5 (ends in 0 or 5), 9 (digit sum divisible by 9), 11 (alternating digit sum divisible by 11). For a number like 7429, try primes in order: 7429 = 17 × 437 = 17 × 19 × 23."},{k:"h",t:"3. HCF and LCM by prime factorisation"},{k:"def",term:"HCF (Highest Common Factor)",t:"The greatest number that divides each of the given numbers exactly. Also called GCD."},{k:"def",term:"LCM (Lowest Common Multiple)",t:"The smallest number that is divisible by each of the given numbers."},{k:"formulas",rows:[["\\text{HCF} = \\text{product of the } \\textbf{smallest}\\text{ power of each } \\textbf{common}\\text{ prime}","highest common factor"],["\\text{LCM} = \\text{product of the } \\textbf{greatest}\\text{ power of } \\textbf{every}\\text{ prime present}","lowest common multiple"],["\\text{HCF}(a,b)\\times\\text{LCM}(a,b) = a\\times b","true for TWO positive integers only"]]},{k:"derive",title:"Worked (NCERT example type): HCF and LCM of 6, 72 and 120",steps:["$6 = 2\\times3$, $72 = 2^3\\times3^2$, $120 = 2^3\\times3\\times5$.","Common primes: 2 and 3. Smallest powers: $2^1$ and $3^1$. HCF $= 2\\times3 = 6$.","All primes 2, 3, 5 with greatest powers $2^3$, $3^2$, $5^1$. LCM $= 8\\times9\\times5 = 360$.","Note: $6\\times360 = 2160 \\ne 6\\times72\\times120$: the product rule fails for three numbers."]},{k:"list",items:["HCF of two numbers is always a factor of their LCM.","HCF ≤ the smallest of the numbers; LCM ≥ the largest of the numbers.","If one number divides the other (e.g. 6 and 18), HCF = the smaller, LCM = the larger.","For co-prime numbers, HCF = 1 and LCM = their product."]},{k:"trap",t:"For THREE numbers, $\\text{HCF}\\times\\text{LCM} \\ne$ the product. Example: 2, 3, 4 have HCF 1 and LCM 12, but the product is 24."},{k:"h",t:"4. Word problems: HCF or LCM?"},{k:"table",head:["Words in the question","Use","Why"],rows:[["greatest / largest number that divides …; maximum number of students in each row; largest tile / length of a measuring rod","HCF","we need the biggest common divisor"],["… leaving remainders r₁, r₂","HCF of (a − r₁) and (b − r₂)","subtract the remainders first so the division is exact"],["least / smallest number divisible by …; when will they meet / ring / beep together again","LCM","we need the first common multiple"],["least number which when divided by … leaves remainder r in each case","LCM + r","a multiple of all, shifted by r"],["least number which increased by k is divisible by …","LCM − k","the number + k must be the LCM"]]},{k:"h",t:"5. Using FTA: can a number end in 0?"},{k:"p",t:"A number ends in 0 exactly when it is divisible by 10, i.e. when its prime factorisation contains **both 2 and 5**. Because the factorisation is unique (FTA), if 5 (or 2) is missing from it, no other factorisation can supply it."},{k:"derive",title:"Worked: can $6^n$ end with the digit 0?",steps:["$6^n = (2\\times3)^n = 2^n\\times3^n$.","For $6^n$ to end in 0, the prime 5 must occur in its factorisation.","The only primes in $2^n\\times3^n$ are 2 and 3, and by the uniqueness part of FTA there is no other factorisation.","So 5 is not a factor and $6^n$ can never end with 0, for any natural number n."]},{k:"p",t:"The same reasoning shows $4^n$, $8^n$, $12^n$, $9^n$ never end in 0, while $10^n$, $20^n$ always do. It also explains why expressions such as $7\\times11\\times13 + 13$ are composite: take out the common factor."},{k:"h",t:"6. Irrational numbers"},{k:"def",term:"Irrational number",t:"A real number that cannot be written in the form $\\frac pq$, where p and q are integers and $q \\ne 0$. Its decimal expansion is non-terminating and non-recurring. Examples: $\\sqrt2$, $\\sqrt3$, $\\sqrt{15}$, $\\pi$, $0.10110111011110\\ldots$"},{k:"law",name:"Theorem 1.2",t:"Let p be a prime number. If p divides $a^2$, then p divides a, where a is a positive integer."},{k:"derive",title:"Proof of Theorem 1.2 (uses FTA)",steps:["Let the prime factorisation of a be $a = p_1p_2\\cdots p_n$, where the $p_i$ are primes (not necessarily distinct).","Then $a^2 = (p_1p_2\\cdots p_n)(p_1p_2\\cdots p_n) = p_1^2p_2^2\\cdots p_n^2$.","p divides $a^2$, so p is one of the prime factors of $a^2$. By the uniqueness in FTA, the only prime factors of $a^2$ are $p_1, p_2, \\dots, p_n$.","So p is one of $p_1, p_2, \\dots, p_n$. Since a = $p_1p_2\\cdots p_n$, p divides a."]},{k:"law",name:"Theorem 1.3",t:"$\\sqrt2$ is irrational."},{k:"derive",title:"Proof: √2 is irrational (the full board answer)",steps:["Assume, to the contrary, that $\\sqrt2$ is rational. Then we can find integers a and b ($b \\ne 0$) with $\\sqrt2 = \\frac ab$. If a and b have a common factor other than 1, divide it out; so we may assume **a and b are co-prime**.","Then $b\\sqrt2 = a$. Squaring, $2b^2 = a^2$. So 2 divides $a^2$, and by Theorem 1.2, **2 divides a**.","Write $a = 2c$ for some integer c. Substituting, $2b^2 = 4c^2$, i.e. $b^2 = 2c^2$.","So 2 divides $b^2$, and again by Theorem 1.2, **2 divides b**.","Therefore a and b have 2 as a common factor. This contradicts the fact that a and b are co-prime. The contradiction arose from our assumption, so it is false: **$\\sqrt2$ is irrational.**"]},{k:"p",t:'**The same template proves $\\sqrt3$, $\\sqrt5$, $\\sqrt7$, … (any $\\sqrt p$, p prime) irrational:** replace 2 by p everywhere ("p divides $a^2$, so p divides a").'},{k:"h",t:"7. Irrationality of combinations"},{k:"list",items:["The sum or difference of a rational and an irrational number is irrational: $5 - \\sqrt3$, $3 + 2\\sqrt5$.","The product or quotient of a non-zero rational and an irrational number is irrational: $3\\sqrt2$, $\\frac{\\sqrt5}{7}$, $\\frac{1}{\\sqrt2} = \\frac{\\sqrt2}{2}$.","Two irrationals can give a rational result: $\\sqrt2 + (-\\sqrt2) = 0$; $\\sqrt2\\times\\sqrt8 = 4$; $\\frac{\\sqrt{12}}{\\sqrt3} = 2$."]},{k:"derive",title:"Template: prove $a + b\\sqrt p$ is irrational (given √p is irrational)",steps:["Assume, to the contrary, that $a + b\\sqrt p$ is rational, say $= \\frac rs$ with r, s co-prime integers and $s \\ne 0$.","Isolate the surd: $b\\sqrt p = \\frac rs - a$, so $\\sqrt p = \\dfrac{r - as}{bs}$.","Since r, s, a, b are integers, $\\dfrac{r - as}{bs}$ is rational, so $\\sqrt p$ would be rational.","This contradicts the fact that $\\sqrt p$ is irrational. Hence $a + b\\sqrt p$ is irrational."]},{k:"trap",t:"In the template proof you must USE the given fact that $\\sqrt p$ is irrational. If the question does not give it, first prove $\\sqrt p$ irrational (full 5-step proof), then do the second part."},{k:"hook",t:'HCF: "Small powers, Shared primes" (SS). LCM: "Large powers, aLL primes" (LL). Irrationality proof: "Assume → Square → Divides → Substitute → Divides → Contradict".'},{k:"h",t:"Board favourites"},{k:"p",t:"Questions on these themes come up again and again in CBSE board papers. Make sure you can answer each one."},{k:"favs",items:[["**3 marks:** Prove that $\\sqrt3$ is irrational.","Prove that $\\sqrt3$ is irrational."],["**3 marks:** Given that $\\sqrt3$ is irrational, prove that $5 + 2\\sqrt3$ is irrational.","Given that $\\sqrt3$ is irrational, prove"],["**5 marks:** Prove that $\\sqrt5$ is irrational. Hence show that $3 - \\frac{2}{\\sqrt5}$ is irrational.","is irrational. Hence show that"],["**2 marks:** Find the HCF and LCM of 6, 72 and 120 using prime factorisation, and check whether HCF × LCM equals the product.","and check whether HCF × LCM equals the product"],["**2 marks:** Given that HCF(306, 657) = 9, find LCM(306, 657).","Given that HCF(306, 657) = 9, find"],["**3 marks:** Sonia takes 18 minutes and Ravi 12 minutes to go once round a circular path. If they start together from the same point in the same direction, after how many minutes will they meet again at the starting point?","Sonia takes 18 minutes to drive one round"],["**3 marks:** Find the HCF and LCM of 84, 90 and 120, and the greatest number of identical gift packs that can be made from 84 pens, 90 pencils and 120 erasers with nothing left over.","the greatest number of identical gift packs"],["**2 marks:** Find the largest number that divides 245 and 1029, leaving remainder 5 in each case.","divides 245 and 1029, leaving remainder 5"],["**2 marks:** Check whether $6^n$ can end with the digit 0 for any natural number n.","can end with the digit 0 for any natural number n"],["**2 marks:** Without actually finding prime factors, explain why 3 × 5 × 7 + 7 is composite.","Without actually finding prime factors"],["**3 marks:** Find the largest number that divides 2053 and 967 leaving remainders 5 and 7 respectively.","Find the largest number that divides 2053 and 967"],["**3 marks:** 60, 84 and 108 participants speak Hindi, English and Sanskrit. Find the least number of rooms if each room holds the same number of people, all speaking one language.","At a seminar, 60 participants speak Hindi"],["**3 marks:** Find the greatest number less than 10000 that is exactly divisible by 48, 60 and 65.","Find the greatest number less than 10000"],["**1 mark:** If $1080 = 2^p\\times3^q\\times5$, find $p - q$.","If $1080 = 2^p\\times3^q\\times5$"],["**1 mark:** Two numbers are in the ratio 4 : 5 and their HCF is 11. Find their LCM.","Two numbers are in the ratio 4 : 5 and their HCF is 11"],["**1 mark:** What is the ratio of HCF to LCM of the least composite number and the least prime number?","ratio of HCF to LCM of the least composite"]]}],questions:[o("1",2,"Consider the numbers $4^n$, where n is a natural number. Check whether there is any value of n for which $4^n$ ends with the digit zero.",`If $4^n$ ended with the digit 0, it would be divisible by 5, i.e. its prime factorisation would contain 5. **(½)**
+const d=["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],h=n=>n<=2?"vsa":n===3?"sa":"la",i=(n,r,a,s,$={})=>({kind:h(r),marks:r,q:a,a:s,src:`NCERT Ex ${n}`,...$}),o=(n,r,a,s,$={})=>({kind:h(r),marks:r,q:a,a:s,src:`NCERT Example ${n}`,...$}),t=(n,r,a,s={})=>({kind:h(n),marks:n,q:r,a,src:"Board pattern",...s}),e=(n,r,a,s,$="Board pattern")=>({kind:"mcq",marks:1,q:n,choices:r,correct:a,a:s,src:$}),m=(n,r,a,s)=>({kind:"ar",marks:1,q:`**Assertion (A):** ${n}
+**Reason (R):** ${r}`,choices:d,correct:d[a],a:s,src:"Board pattern"}),c={overview:'Every whole number bigger than 1 is built by multiplying primes, and in exactly one way. This chapter states that fact (the Fundamental Theorem of Arithmetic), uses it to find HCF and LCM and to settle questions like "can $6^n$ end in 0?", and then uses it to prove that numbers such as $\\sqrt2$, $\\sqrt3$ and $3 + 2\\sqrt5$ can never be written as fractions.',weightage:'Unit I "Number Systems": 6 marks in the board paper (typically one MCQ/A–R, one 2-mark and one 3-mark question; irrationality proofs are the most frequent 3-marker).',mustKnow:["Definitions: prime, composite, co-prime, rational and irrational numbers.",'Statement of the Fundamental Theorem of Arithmetic (FTA), word for word, and what "unique" means.',"Prime factorisation by factor tree or repeated division, written with powers.","HCF and LCM by prime factorisation; $\\text{HCF}\\times\\text{LCM} = a\\times b$ for two numbers only.",'Word problems: recognise when to use HCF ("greatest that divides", "maximum number in each row") and LCM ("least that is divisible by", "meet/ring together again").',"Using FTA to show a number like $6^n$ or $4^n$ can never end in 0, and that expressions like $7\\times11\\times13 + 13$ are composite.","Theorem: if a prime p divides $a^2$, then p divides a (with its proof).","Proof that $\\sqrt2$, $\\sqrt3$, $\\sqrt5$ (any $\\sqrt p$, p prime) are irrational, by contradiction.","Proofs for $a + b\\sqrt p$, $b\\sqrt p$, $\\frac1{\\sqrt p}$ type numbers, using the known irrationality of $\\sqrt p$."],blocks:[{k:"tip",t:`**Board scope (CBSE 2026-27 syllabus):** two things are examined: the Fundamental Theorem of Arithmetic (statement, prime factorisation, HCF and LCM, and reasoning such as "can $6^n$ end in 0?") and proofs that numbers like $\\sqrt2$, $\\sqrt3$, $\\sqrt5$ and $3 + 2\\sqrt5$ are irrational. Euclid's division lemma and algorithm, decimal expansions of rationals (terminating/recurring) and "square of any integer is of the form $5q + r$" type division-lemma proofs are not in the syllabus, so they are left out.`},{k:"h",t:"1. The number system you already know"},{k:"table",head:["Set","Symbol","Members","Example"],rows:[["Natural numbers","$\\mathbb N$","1, 2, 3, …","7"],["Whole numbers","$\\mathbb W$","0, 1, 2, 3, …","0"],["Integers","$\\mathbb Z$","…, −2, −1, 0, 1, 2, …","−5"],["Rational numbers","$\\mathbb Q$","$\\frac pq$, p and q integers, $q \\ne 0$","$\\frac{-3}{4}$, 0.25, $0.\\overline{3}$"],["Irrational numbers","—","cannot be written as $\\frac pq$","$\\sqrt2$, $\\pi$, $\\sqrt3 + 1$"],["Real numbers","$\\mathbb R$","all rational and irrational numbers","every point on the number line"]]},{k:"p",t:"Every natural number is a whole number, every whole number is an integer, every integer is rational, and rational and irrational numbers together make up the real numbers."},{k:"def",term:"Prime number",t:"A natural number greater than 1 whose only factors are 1 and itself (exactly two factors). 2 is the only even prime."},{k:"def",term:"Composite number",t:"A natural number greater than 1 that has at least one factor other than 1 and itself. 1 is neither prime nor composite; 4 is the smallest composite number."},{k:"def",term:"Co-prime numbers",t:"Two numbers whose only common factor is 1 (HCF = 1), e.g. 8 and 15. They need not be primes themselves."},{k:"h",t:"2. The Fundamental Theorem of Arithmetic"},{k:"p",t:"Take any composite number and keep breaking it into smaller factors until every factor is prime: $3000 = 3\\times1000 = 3\\times2\\times500 = \\dots = 2^3\\times3\\times5^3$. However you start, you always end with the same primes, each used the same number of times. This is the key fact of the chapter."},{k:"law",name:"Theorem 1.1 (Fundamental Theorem of Arithmetic)",t:"Every composite number can be expressed (factorised) as a product of primes, and this factorisation is unique, apart from the order in which the prime factors occur."},{k:"p",t:'**What "unique" means:** $2\\times3\\times5$ and $5\\times2\\times3$ are the same factorisation written in a different order. We usually write the primes in increasing order with powers: $x = p_1^{a_1}p_2^{a_2}\\cdots p_n^{a_n}$, $p_1 < p_2 < \\dots < p_n$. No other set of primes multiplies to give $x$.'},{k:"p",t:"**Method 1: factor tree.** Split the number into two factors, then split each factor again until only primes remain at the ends of the branches. **Method 2: repeated division (ladder).** Divide by 2 as long as possible, then by 3, then 5, 7, 11, … Stop when the quotient is 1. Both give the same answer."},{k:"derive",title:"Worked: prime factorisation of 3825 by repeated division",steps:["$3825 \\div 3 = 1275$; $1275 \\div 3 = 425$ (3825 is odd, so start with 3; its digit sum 18 is divisible by 9).","$425 \\div 5 = 85$; $85 \\div 5 = 17$; 17 is prime.","So $3825 = 3\\times3\\times5\\times5\\times17 = 3^2\\times5^2\\times17$."]},{k:"tip",t:"Divisibility tests speed things up: 2 (last digit even), 3 (digit sum divisible by 3), 5 (ends in 0 or 5), 9 (digit sum divisible by 9), 11 (alternating digit sum divisible by 11). For a number like 7429, try primes in order: 7429 = 17 × 437 = 17 × 19 × 23."},{k:"h",t:"3. HCF and LCM by prime factorisation"},{k:"def",term:"HCF (Highest Common Factor)",t:"The greatest number that divides each of the given numbers exactly. Also called GCD."},{k:"def",term:"LCM (Lowest Common Multiple)",t:"The smallest number that is divisible by each of the given numbers."},{k:"formulas",rows:[["\\text{HCF} = \\text{product of the } \\textbf{smallest}\\text{ power of each } \\textbf{common}\\text{ prime}","highest common factor"],["\\text{LCM} = \\text{product of the } \\textbf{greatest}\\text{ power of } \\textbf{every}\\text{ prime present}","lowest common multiple"],["\\text{HCF}(a,b)\\times\\text{LCM}(a,b) = a\\times b","true for TWO positive integers only"]]},{k:"derive",title:"Worked (NCERT example type): HCF and LCM of 6, 72 and 120",steps:["$6 = 2\\times3$, $72 = 2^3\\times3^2$, $120 = 2^3\\times3\\times5$.","Common primes: 2 and 3. Smallest powers: $2^1$ and $3^1$. HCF $= 2\\times3 = 6$.","All primes 2, 3, 5 with greatest powers $2^3$, $3^2$, $5^1$. LCM $= 8\\times9\\times5 = 360$.","Note: $6\\times360 = 2160 \\ne 6\\times72\\times120$: the product rule fails for three numbers."]},{k:"list",items:["HCF of two numbers is always a factor of their LCM.","HCF ≤ the smallest of the numbers; LCM ≥ the largest of the numbers.","If one number divides the other (e.g. 6 and 18), HCF = the smaller, LCM = the larger.","For co-prime numbers, HCF = 1 and LCM = their product."]},{k:"trap",t:"For THREE numbers, $\\text{HCF}\\times\\text{LCM} \\ne$ the product. Example: 2, 3, 4 have HCF 1 and LCM 12, but the product is 24."},{k:"h",t:"4. Word problems: HCF or LCM?"},{k:"table",head:["Words in the question","Use","Why"],rows:[["greatest / largest number that divides …; maximum number of students in each row; largest tile / length of a measuring rod","HCF","we need the biggest common divisor"],["… leaving remainders r₁, r₂","HCF of (a − r₁) and (b − r₂)","subtract the remainders first so the division is exact"],["least / smallest number divisible by …; when will they meet / ring / beep together again","LCM","we need the first common multiple"],["least number which when divided by … leaves remainder r in each case","LCM + r","a multiple of all, shifted by r"],["least number which increased by k is divisible by …","LCM − k","the number + k must be the LCM"]]},{k:"h",t:"5. Using FTA: can a number end in 0?"},{k:"p",t:"A number ends in 0 exactly when it is divisible by 10, i.e. when its prime factorisation contains **both 2 and 5**. Because the factorisation is unique (FTA), if 5 (or 2) is missing from it, no other factorisation can supply it."},{k:"derive",title:"Worked: can $6^n$ end with the digit 0?",steps:["$6^n = (2\\times3)^n = 2^n\\times3^n$.","For $6^n$ to end in 0, the prime 5 must occur in its factorisation.","The only primes in $2^n\\times3^n$ are 2 and 3, and by the uniqueness part of FTA there is no other factorisation.","So 5 is not a factor and $6^n$ can never end with 0, for any natural number n."]},{k:"p",t:"The same reasoning shows $4^n$, $8^n$, $12^n$, $9^n$ never end in 0, while $10^n$, $20^n$ always do. It also explains why expressions such as $7\\times11\\times13 + 13$ are composite: take out the common factor."},{k:"h",t:"6. Irrational numbers"},{k:"def",term:"Irrational number",t:"A real number that cannot be written in the form $\\frac pq$, where p and q are integers and $q \\ne 0$. Its decimal expansion is non-terminating and non-recurring. Examples: $\\sqrt2$, $\\sqrt3$, $\\sqrt{15}$, $\\pi$, $0.10110111011110\\ldots$"},{k:"law",name:"Theorem 1.2",t:"Let p be a prime number. If p divides $a^2$, then p divides a, where a is a positive integer."},{k:"derive",title:"Proof of Theorem 1.2 (uses FTA)",steps:["Let the prime factorisation of a be $a = p_1p_2\\cdots p_n$, where the $p_i$ are primes (not necessarily distinct).","Then $a^2 = (p_1p_2\\cdots p_n)(p_1p_2\\cdots p_n) = p_1^2p_2^2\\cdots p_n^2$.","p divides $a^2$, so p is one of the prime factors of $a^2$. By the uniqueness in FTA, the only prime factors of $a^2$ are $p_1, p_2, \\dots, p_n$.","So p is one of $p_1, p_2, \\dots, p_n$. Since a = $p_1p_2\\cdots p_n$, p divides a."]},{k:"law",name:"Theorem 1.3",t:"$\\sqrt2$ is irrational."},{k:"derive",title:"Proof: √2 is irrational (the full board answer)",steps:["Assume, to the contrary, that $\\sqrt2$ is rational. Then we can find integers a and b ($b \\ne 0$) with $\\sqrt2 = \\frac ab$. If a and b have a common factor other than 1, divide it out; so we may assume **a and b are co-prime**.","Then $b\\sqrt2 = a$. Squaring, $2b^2 = a^2$. So 2 divides $a^2$, and by Theorem 1.2, **2 divides a**.","Write $a = 2c$ for some integer c. Substituting, $2b^2 = 4c^2$, i.e. $b^2 = 2c^2$.","So 2 divides $b^2$, and again by Theorem 1.2, **2 divides b**.","Therefore a and b have 2 as a common factor. This contradicts the fact that a and b are co-prime. The contradiction arose from our assumption, so it is false: **$\\sqrt2$ is irrational.**"]},{k:"p",t:'**The same template proves $\\sqrt3$, $\\sqrt5$, $\\sqrt7$, … (any $\\sqrt p$, p prime) irrational:** replace 2 by p everywhere ("p divides $a^2$, so p divides a").'},{k:"h",t:"7. Irrationality of combinations"},{k:"list",items:["The sum or difference of a rational and an irrational number is irrational: $5 - \\sqrt3$, $3 + 2\\sqrt5$.","The product or quotient of a non-zero rational and an irrational number is irrational: $3\\sqrt2$, $\\frac{\\sqrt5}{7}$, $\\frac{1}{\\sqrt2} = \\frac{\\sqrt2}{2}$.","Two irrationals can give a rational result: $\\sqrt2 + (-\\sqrt2) = 0$; $\\sqrt2\\times\\sqrt8 = 4$; $\\frac{\\sqrt{12}}{\\sqrt3} = 2$."]},{k:"derive",title:"Template: prove $a + b\\sqrt p$ is irrational (given √p is irrational)",steps:["Assume, to the contrary, that $a + b\\sqrt p$ is rational, say $= \\frac rs$ with r, s co-prime integers and $s \\ne 0$.","Isolate the surd: $b\\sqrt p = \\frac rs - a$, so $\\sqrt p = \\dfrac{r - as}{bs}$.","Since r, s, a, b are integers, $\\dfrac{r - as}{bs}$ is rational, so $\\sqrt p$ would be rational.","This contradicts the fact that $\\sqrt p$ is irrational. Hence $a + b\\sqrt p$ is irrational."]},{k:"trap",t:"In the template proof you must USE the given fact that $\\sqrt p$ is irrational. If the question does not give it, first prove $\\sqrt p$ irrational (full 5-step proof), then do the second part."},{k:"hook",t:'HCF: "Small powers, Shared primes" (SS). LCM: "Large powers, aLL primes" (LL). Irrationality proof: "Assume → Square → Divides → Substitute → Divides → Contradict".'},{k:"h",t:"Board favourites"},{k:"p",t:"Questions on these themes come up again and again in CBSE board papers. Make sure you can answer each one."},{k:"favs",items:[["**3 marks:** Prove that $\\sqrt3$ is irrational.","Prove that $\\sqrt3$ is irrational."],["**3 marks:** Given that $\\sqrt3$ is irrational, prove that $5 + 2\\sqrt3$ is irrational.","Given that $\\sqrt3$ is irrational, prove"],["**5 marks:** Prove that $\\sqrt5$ is irrational. Hence show that $3 - \\frac{2}{\\sqrt5}$ is irrational.","is irrational. Hence show that"],["**2 marks:** Find the HCF and LCM of 6, 72 and 120 using prime factorisation, and check whether HCF × LCM equals the product.","and check whether HCF × LCM equals the product"],["**2 marks:** Given that HCF(306, 657) = 9, find LCM(306, 657).","Given that HCF(306, 657) = 9, find"],["**3 marks:** Sonia takes 18 minutes and Ravi 12 minutes to go once round a circular path. If they start together from the same point in the same direction, after how many minutes will they meet again at the starting point?","Sonia takes 18 minutes to drive one round"],["**3 marks:** Find the HCF and LCM of 84, 90 and 120, and the greatest number of identical gift packs that can be made from 84 pens, 90 pencils and 120 erasers with nothing left over.","the greatest number of identical gift packs"],["**2 marks:** Find the largest number that divides 245 and 1029, leaving remainder 5 in each case.","divides 245 and 1029, leaving remainder 5"],["**2 marks:** Check whether $6^n$ can end with the digit 0 for any natural number n.","can end with the digit 0 for any natural number n"],["**2 marks:** Without actually finding prime factors, explain why 3 × 5 × 7 + 7 is composite.","Without actually finding prime factors"],["**3 marks:** Find the largest number that divides 2053 and 967 leaving remainders 5 and 7 respectively.","Find the largest number that divides 2053 and 967"],["**3 marks:** 60, 84 and 108 participants speak Hindi, English and Sanskrit. Find the least number of rooms if each room holds the same number of people, all speaking one language.","At a seminar, 60 participants speak Hindi"],["**3 marks:** Find the greatest number less than 10000 that is exactly divisible by 48, 60 and 65.","Find the greatest number less than 10000"],["**1 mark:** If $1080 = 2^p\\times3^q\\times5$, find $p - q$.","If $1080 = 2^p\\times3^q\\times5$"],["**1 mark:** Two numbers are in the ratio 4 : 5 and their HCF is 11. Find their LCM.","Two numbers are in the ratio 4 : 5 and their HCF is 11"],["**1 mark:** What is the ratio of HCF to LCM of the least composite number and the least prime number?","ratio of HCF to LCM of the least composite"]]}],questions:[o("1",2,"Consider the numbers $4^n$, where n is a natural number. Check whether there is any value of n for which $4^n$ ends with the digit zero.",`If $4^n$ ended with the digit 0, it would be divisible by 5, i.e. its prime factorisation would contain 5. **(½)**
 But:
 $4^n = (2^2)^n = 2^{2n}$
 The only prime is 2. **(½)**
@@ -22,27 +22,35 @@ $120 = 2^3\\times3\\times5$ **(1)**
 $\\text{HCF} = 2\\times3 = 6$
 $\\text{LCM} = 2^3\\times3^2\\times5 = 360$ **(1)**
 Therefore, HCF = 6 and LCM = 360.`),o("5",3,"Prove that $\\sqrt3$ is irrational.",`**To prove:** $\\sqrt3$ is irrational.
-**Proof:**
-Assume, to the contrary, that $\\sqrt3$ is rational:
-$\\sqrt3 = \\frac ab$, where a and b are co-prime integers, $b \\ne 0$. **(½)**
+**Proof (by contradiction):**
+Let us assume, to the contrary, that $\\sqrt3$ is rational.
+Then we can write
+$\\sqrt3 = \\frac ab$
+where a and b are co-prime integers and $b \\ne 0$. **(½)**
 Then:
 $b\\sqrt3 = a$
 Squaring both sides:
-$3b^2 = a^2$
-So 3 divides $a^2$, hence 3 divides a (Theorem 1.2). **(1)**
-Let $a = 3c$. Then:
-$3b^2 = 9c^2 \\Rightarrow b^2 = 3c^2$
-So 3 divides $b^2$, hence 3 divides b. **(1)**
-So 3 is a common factor of a and b, contradicting that they are co-prime.
-Hence $\\sqrt3$ is irrational. **(½)**`),o("6",3,"Show that $5 - \\sqrt3$ is irrational.",`**To prove:** $5 - \\sqrt3$ is irrational.
-**Proof:**
-Assume, to the contrary, that $5 - \\sqrt3$ is rational:
-$5 - \\sqrt3 = \\frac ab$, where a and b are co-prime integers, $b \\ne 0$. **(½)**
-Then:
-$\\sqrt3 = 5 - \\frac ab = \\dfrac{5b - a}{b}$ **(1)**
-Since a and b are integers, $\\frac{5b - a}{b}$ is rational, so $\\sqrt3$ is rational. **(1)**
-This contradicts the fact that $\\sqrt3$ is irrational.
-Hence $5 - \\sqrt3$ is irrational. **(½)**`),o("7",3,"Show that $3\\sqrt2$ is irrational.",`**To prove:** $3\\sqrt2$ is irrational.
+$3b^2 = a^2$ … (i)
+So 3 divides $a^2$, and therefore 3 divides a (Theorem 1.2: if a prime divides $a^2$, it divides a). **(1)**
+Let $a = 3c$ for some integer c. Substituting in (i):
+$3b^2 = 9c^2$
+$b^2 = 3c^2$
+So 3 divides $b^2$, and therefore 3 divides b (Theorem 1.2). **(1)**
+Thus 3 is a common factor of a and b.
+This contradicts our assumption that a and b are co-prime.
+So our assumption is wrong.
+Hence, $\\sqrt3$ is irrational. **(½)**`),o("6",3,"Show that $5 - \\sqrt3$ is irrational.",`**To prove:** $5 - \\sqrt3$ is irrational.
+**Proof (by contradiction):**
+Let us assume, to the contrary, that $5 - \\sqrt3$ is rational.
+Then we can write
+$5 - \\sqrt3 = \\frac ab$
+where a and b are co-prime integers and $b \\ne 0$. **(½)**
+Rearranging:
+$\\sqrt3 = 5 - \\frac ab = \\frac{5b - a}{b}$ **(1)**
+Since a and b are integers, $\\frac{5b - a}{b}$ is rational, so $\\sqrt3$ would be rational. **(1)**
+But this contradicts the fact that $\\sqrt3$ is irrational.
+So our assumption is wrong.
+Hence, $5 - \\sqrt3$ is irrational. **(½)**`),o("7",3,"Show that $3\\sqrt2$ is irrational.",`**To prove:** $3\\sqrt2$ is irrational.
 **Proof:**
 Assume, to the contrary, that:
 $3\\sqrt2 = \\frac ab$, where a and b are co-prime integers, $b \\ne 0$. **(½)**
@@ -60,17 +68,23 @@ Given that p divides $a^2$, p is a prime factor of $a^2$.
 By the uniqueness of prime factorisation (FTA), the only prime factors of $a^2$ are $p_1, \\dots, p_n$, so p is one of them. **(1½)**
 Since $a = p_1p_2\\cdots p_n$, p divides a. **(½)**
 Hence proved.`},{kind:"sa",marks:3,src:"NCERT Theorem 1.3",q:"Prove that $\\sqrt2$ is irrational.",a:`**To prove:** $\\sqrt2$ is irrational.
-**Proof:**
-Assume, to the contrary, that $\\sqrt2$ is rational:
-$\\sqrt2 = \\frac ab$, with a, b co-prime integers, $b \\ne 0$. **(½)**
-Then, squaring:
-$2b^2 = a^2$
-So 2 divides $a^2$ and hence 2 divides a. **(1)**
-Let $a = 2c$:
-$2b^2 = 4c^2 \\Rightarrow b^2 = 2c^2$
-So 2 divides $b^2$ and hence 2 divides b. **(1)**
-So 2 divides both a and b, contradicting that they are co-prime.
-Hence $\\sqrt2$ is irrational. **(½)**`,tip:'State "a and b are co-prime" at the start and "contradiction" at the end: both carry marks.'},i("1.1 Q1 (i)–(ii)",2,"Express as a product of prime factors: (i) 140 (ii) 156.",`**(i)**
+**Proof (by contradiction):**
+Let us assume, to the contrary, that $\\sqrt2$ is rational.
+Then we can write
+$\\sqrt2 = \\frac ab$
+where a and b are co-prime integers and $b \\ne 0$. **(½)**
+Squaring both sides:
+$2 = \\frac{a^2}{b^2}$
+$a^2 = 2b^2$ … (i)
+So 2 divides $a^2$, and therefore 2 divides a (if a prime divides $a^2$, it divides a). **(1)**
+Let $a = 2c$ for some integer c. Substituting in (i):
+$4c^2 = 2b^2$
+$b^2 = 2c^2$
+So 2 divides $b^2$, and therefore 2 divides b (by the same theorem). **(1)**
+Thus 2 is a common factor of a and b.
+This contradicts our assumption that a and b are co-prime.
+So our assumption is wrong.
+Hence, $\\sqrt2$ is irrational. **(½)**`,tip:'State "a and b are co-prime" at the start and "contradiction" at the end: both carry marks.'},i("1.1 Q1 (i)–(ii)",2,"Express as a product of prime factors: (i) 140 (ii) 156.",`**(i)**
 $140 = 2\\times70 = 2\\times2\\times35 = 2^2\\times5\\times7$ **(1)**
 **(ii)**
 $156 = 2\\times78 = 2\\times2\\times39 = 2^2\\times3\\times13$ **(1)**`),i("1.1 Q1 (iii)",2,"Express 3825 as a product of its prime factors.",`Dividing by primes, one step at a time:
@@ -128,11 +142,15 @@ $\\text{LCM} = 2^3\\times3^2\\times5^2 = 1800$
 Therefore, HCF = 1 and LCM = 1800.`),i("1.1 Q4",2,"Given that HCF(306, 657) = 9, find LCM(306, 657).",`**Given:** HCF(306, 657) = 9.
 We know that HCF × LCM = product of the two numbers. **(1)**
 $\\text{LCM} = \\dfrac{306\\times657}{9} = 34\\times657 = 22338$ **(1)**
-Therefore, LCM(306, 657) = 22338.`,{value:22338}),i("1.1 Q5",2,"Check whether $6^n$ can end with the digit 0 for any natural number n.",`If $6^n$ ended with 0, it would be divisible by 10, so its prime factorisation would contain both 2 and 5. **(½)**
-Now:
-$6^n = (2\\times3)^n = 2^n\\times3^n$ **(½)**
-By FTA this factorisation is unique, and 5 does not appear in it. **(½)**
-Therefore, $6^n$ cannot end with 0 for any natural number n. **(½)**`),i("1.1 Q6",2,"Explain why $7\\times11\\times13 + 13$ and $7\\times6\\times5\\times4\\times3\\times2\\times1 + 5$ are composite numbers.",`**First number:**
+Therefore, LCM(306, 657) = 22338.`,{value:22338}),i("1.1 Q5",2,"Check whether $6^n$ can end with the digit 0 for any natural number n.",`**To prove:** $6^n$ cannot end with the digit 0 for any natural number n.
+**Proof (by contradiction):**
+Suppose $6^n$ ends with the digit 0 for some natural number n.
+Then $6^n$ is divisible by 10, so its prime factorisation must contain both 2 and 5. **(½)**
+But:
+$6^n = (2 \\times 3)^n = 2^n \\times 3^n$ **(½)**
+By the Fundamental Theorem of Arithmetic this prime factorisation is unique, and the prime 5 does not appear in it. **(½)**
+This is a contradiction.
+Hence, $6^n$ cannot end with the digit 0 for any natural number n. **(½)**`),i("1.1 Q6",2,"Explain why $7\\times11\\times13 + 13$ and $7\\times6\\times5\\times4\\times3\\times2\\times1 + 5$ are composite numbers.",`**First number:**
 $7\\times11\\times13 + 13 = 13(7\\times11 + 1) = 13\\times78$
 It has factors 13 and 78 besides 1 and itself, so it is composite. **(1)**
 **Second number:**
@@ -144,43 +162,66 @@ $18 = 2\\times3^2$
 $12 = 2^2\\times3$
 $\\text{LCM} = 2^2\\times3^2 = 36$ **(1½)**
 Therefore, they meet again at the starting point after **36 minutes**. **(½)**`,{value:36}),i("1.2 Q1",3,"Prove that $\\sqrt5$ is irrational.",`**To prove:** $\\sqrt5$ is irrational.
-**Proof:**
-Assume, to the contrary, that:
-$\\sqrt5 = \\frac ab$, where a and b are co-prime integers and $b \\ne 0$. **(½)**
+**Proof (by contradiction):**
+Let us assume, to the contrary, that $\\sqrt5$ is rational.
+Then we can write
+$\\sqrt5 = \\frac ab$
+where a and b are co-prime integers and $b \\ne 0$. **(½)**
 Then:
 $b\\sqrt5 = a$
 Squaring both sides:
-$5b^2 = a^2$
-So 5 divides $a^2$, and hence 5 divides a. **(1)**
-Let $a = 5c$. Then:
-$5b^2 = 25c^2 \\Rightarrow b^2 = 5c^2$
-So 5 divides $b^2$, and hence 5 divides b. **(1)**
-So 5 is a common factor of a and b, which contradicts that a and b are co-prime.
-Hence $\\sqrt5$ is irrational. **(½)**`),i("1.2 Q2",3,"Prove that $3 + 2\\sqrt5$ is irrational.",`**To prove:** $3 + 2\\sqrt5$ is irrational.
-**Proof:**
-Assume, to the contrary, that:
-$3 + 2\\sqrt5 = \\frac ab$, where a and b are co-prime integers, $b \\ne 0$. **(½)**
-Then:
-$2\\sqrt5 = \\frac ab - 3 = \\dfrac{a - 3b}{b}$
-$\\sqrt5 = \\dfrac{a - 3b}{2b}$ **(1)**
+$5b^2 = a^2$ … (i)
+So 5 divides $a^2$, and therefore 5 divides a (if a prime divides $a^2$, it divides a). **(1)**
+Let $a = 5c$ for some integer c. Substituting in (i):
+$5b^2 = 25c^2$
+$b^2 = 5c^2$
+So 5 divides $b^2$, and therefore 5 divides b (by the same theorem). **(1)**
+Thus 5 is a common factor of a and b.
+This contradicts our assumption that a and b are co-prime.
+So our assumption is wrong.
+Hence, $\\sqrt5$ is irrational. **(½)**`),i("1.2 Q2",3,"Prove that $3 + 2\\sqrt5$ is irrational.",`**To prove:** $3 + 2\\sqrt5$ is irrational.
+**Proof (by contradiction):**
+Let us assume, to the contrary, that $3 + 2\\sqrt5$ is rational.
+Then we can write
+$3 + 2\\sqrt5 = \\frac ab$
+where a and b are co-prime integers and $b \\ne 0$. **(½)**
+Rearranging:
+$2\\sqrt5 = \\frac ab - 3 = \\frac{a - 3b}{b}$
+$\\sqrt5 = \\frac{a - 3b}{2b}$ **(1)**
 Since a and b are integers, $\\frac{a - 3b}{2b}$ is rational, so $\\sqrt5$ would be rational. **(1)**
-But $\\sqrt5$ is irrational (Ex 1.2 Q1).
-This contradiction shows that $3 + 2\\sqrt5$ is irrational. **(½)**`),i("1.2 Q3 (i)",2,"Prove that $\\dfrac1{\\sqrt2}$ is irrational.",`**To prove:** $\\frac1{\\sqrt2}$ is irrational.
-**Proof:**
-Assume $\\frac1{\\sqrt2} = \\frac ab$, where a and b are co-prime integers, $a, b \\ne 0$. Then:
+But this contradicts the fact that $\\sqrt5$ is irrational (Ex 1.2 Q1).
+So our assumption is wrong.
+Hence, $3 + 2\\sqrt5$ is irrational. **(½)**`),i("1.2 Q3 (i)",2,"Prove that $\\dfrac1{\\sqrt2}$ is irrational.",`**To prove:** $\\frac1{\\sqrt2}$ is irrational.
+**Proof (by contradiction):**
+Let us assume, to the contrary, that $\\frac1{\\sqrt2}$ is rational.
+Then we can write
+$\\frac1{\\sqrt2} = \\frac ab$
+where a and b are co-prime integers, $a \\ne 0$ and $b \\ne 0$.
+Taking reciprocals:
 $\\sqrt2 = \\frac ba$ **(1)**
-The RHS is rational, so $\\sqrt2$ would be rational, contradicting the fact that $\\sqrt2$ is irrational.
-Hence $\\frac1{\\sqrt2}$ is irrational. **(1)**`),i("1.2 Q3 (ii)",2,"Prove that $7\\sqrt5$ is irrational.",`**To prove:** $7\\sqrt5$ is irrational.
-**Proof:**
-Assume $7\\sqrt5 = \\frac ab$, where a and b are co-prime integers, $b \\ne 0$. Then:
+Since a and b are integers, $\\frac ba$ is rational, so $\\sqrt2$ would be rational.
+But this contradicts the fact that $\\sqrt2$ is irrational.
+Hence, $\\frac1{\\sqrt2}$ is irrational. **(1)**`),i("1.2 Q3 (ii)",2,"Prove that $7\\sqrt5$ is irrational.",`**To prove:** $7\\sqrt5$ is irrational.
+**Proof (by contradiction):**
+Let us assume, to the contrary, that $7\\sqrt5$ is rational.
+Then we can write
+$7\\sqrt5 = \\frac ab$
+where a and b are co-prime integers and $b \\ne 0$.
+Dividing both sides by 7:
 $\\sqrt5 = \\frac a{7b}$ **(1)**
-The RHS is rational, so $\\sqrt5$ would be rational: a contradiction, since $\\sqrt5$ is irrational.
-Hence $7\\sqrt5$ is irrational. **(1)**`),i("1.2 Q3 (iii)",2,"Prove that $6 + \\sqrt2$ is irrational.",`**To prove:** $6 + \\sqrt2$ is irrational.
-**Proof:**
-Assume $6 + \\sqrt2 = \\frac ab$, where a and b are co-prime integers, $b \\ne 0$. Then:
+Since a and b are integers, $\\frac a{7b}$ is rational, so $\\sqrt5$ would be rational.
+But this contradicts the fact that $\\sqrt5$ is irrational.
+Hence, $7\\sqrt5$ is irrational. **(1)**`),i("1.2 Q3 (iii)",2,"Prove that $6 + \\sqrt2$ is irrational.",`**To prove:** $6 + \\sqrt2$ is irrational.
+**Proof (by contradiction):**
+Let us assume, to the contrary, that $6 + \\sqrt2$ is rational.
+Then we can write
+$6 + \\sqrt2 = \\frac ab$
+where a and b are co-prime integers and $b \\ne 0$.
+Rearranging:
 $\\sqrt2 = \\frac ab - 6 = \\frac{a - 6b}{b}$ **(1)**
-The RHS is rational, so $\\sqrt2$ would be rational: a contradiction.
-Hence $6 + \\sqrt2$ is irrational. **(1)**`),e("The LCM of the smallest two-digit composite number and the smallest composite number is",["12","4","20","44"],"20",`• Smallest two-digit composite number = 10
+Since a and b are integers, $\\frac{a - 6b}{b}$ is rational, so $\\sqrt2$ would be rational.
+But this contradicts the fact that $\\sqrt2$ is irrational.
+Hence, $6 + \\sqrt2$ is irrational. **(1)**`),e("The LCM of the smallest two-digit composite number and the smallest composite number is",["12","4","20","44"],"20",`• Smallest two-digit composite number = 10
 • Smallest composite number = 4
 $\\text{LCM}(10, 4) = 20$
 Therefore, the answer is **(c)** 20.`,"Exemplar-style"),e("If the HCF of 65 and 117 is expressible in the form $65m - 117$, then m is",["4","2","1","3"],"2",`By prime factorisation:
@@ -363,15 +404,19 @@ Therefore, 15 boxes of chocolates are needed.
 $\\text{Toffee boxes} = 924/84 = 11$
 $\\text{Total} = 15 + 11 = 26$
 Therefore, 26 boxes are needed in all.`},t(2,"Prove that $\\sqrt2 + \\sqrt3$ is irrational.",`**To prove:** $\\sqrt2 + \\sqrt3$ is irrational.
-**Proof:**
-Suppose $\\sqrt2 + \\sqrt3 = r$, rational (and $r \\ne 0$, since $\\sqrt2 + \\sqrt3 > 0$). Then:
+**Proof (by contradiction):**
+Let us assume, to the contrary, that $\\sqrt2 + \\sqrt3$ is rational, say
+$\\sqrt2 + \\sqrt3 = r$
+where r is rational and $r \\ne 0$ (since $\\sqrt2 + \\sqrt3 > 0$).
+Then:
 $\\sqrt3 = r - \\sqrt2$
 Squaring both sides:
 $3 = r^2 - 2r\\sqrt2 + 2$ **(1)**
-So:
+$2r\\sqrt2 = r^2 - 1$
 $\\sqrt2 = \\frac{r^2 - 1}{2r}$
-This is rational because r is rational: this contradicts the irrationality of $\\sqrt2$.
-Hence $\\sqrt2 + \\sqrt3$ is irrational. **(1)**`,{hard:!0}),t(3,"At a seminar, 60 participants speak Hindi, 84 speak English and 108 speak Sanskrit. Each room must hold the same number of participants, and everyone in a room must speak the same language. Find the least number of rooms needed.",`To use the fewest rooms, each room should hold as many participants as possible, so take the HCF of 60, 84 and 108. **(½)**
+Since r is rational, $\\frac{r^2 - 1}{2r}$ is rational, so $\\sqrt2$ would be rational.
+But this contradicts the fact that $\\sqrt2$ is irrational.
+Hence, $\\sqrt2 + \\sqrt3$ is irrational. **(1)**`,{hard:!0}),t(3,"At a seminar, 60 participants speak Hindi, 84 speak English and 108 speak Sanskrit. Each room must hold the same number of participants, and everyone in a room must speak the same language. Find the least number of rooms needed.",`To use the fewest rooms, each room should hold as many participants as possible, so take the HCF of 60, 84 and 108. **(½)**
 By prime factorisation:
 $60 = 2^2\\times3\\times5$
 $84 = 2^2\\times3\\times7$
@@ -379,21 +424,28 @@ $108 = 2^2\\times3^3$ **(1)**
 $\\text{HCF} = 2^2\\times3 = 12$
 So there are 12 participants per room. **(½)**
 $\\text{Rooms} = \\frac{60 + 84 + 108}{12} = \\frac{252}{12} = 21$ **(1)**
-Therefore, the least number of rooms needed is 21.`,{value:21,tip:'Words like "greatest number per group" or "least number of rooms/boxes" point to the HCF; "next time together" points to the LCM.'}),{...t(3,"Prove that $\\dfrac1{\\sqrt5}$ is an irrational number.",`**Step 1 (prove $\\sqrt5$ irrational):**
-Assume, to the contrary, that $\\sqrt5 = \\frac ab$, where a and b are co-prime integers and $b \\ne 0$.
-Squaring:
-$5b^2 = a^2$
-So 5 divides $a^2$ and hence 5 divides a. **(1)**
-Let $a = 5c$. Then:
-$5b^2 = 25c^2 \\Rightarrow b^2 = 5c^2$
-So 5 divides $b^2$ and hence 5 divides b.
-So 5 divides both a and b, which contradicts that they are co-prime.
-Hence $\\sqrt5$ is irrational. **(1)**
-**Step 2:**
-Assume $\\frac1{\\sqrt5} = \\frac pq$, where p and q are co-prime integers, $p, q \\ne 0$. Then:
+Therefore, the least number of rooms needed is 21.`,{value:21,tip:'Words like "greatest number per group" or "least number of rooms/boxes" point to the HCF; "next time together" points to the LCM.'}),{...t(3,"Prove that $\\dfrac1{\\sqrt5}$ is an irrational number.",`**To prove:** $\\frac1{\\sqrt5}$ is irrational.
+**Step 1: $\\sqrt5$ is irrational.**
+Let us assume, to the contrary, that
+$\\sqrt5 = \\frac ab$
+where a and b are co-prime integers and $b \\ne 0$.
+Squaring both sides:
+$5b^2 = a^2$ … (i)
+So 5 divides $a^2$, and therefore 5 divides a (5 is prime). **(1)**
+Let $a = 5c$ for some integer c. Substituting in (i):
+$5b^2 = 25c^2$
+$b^2 = 5c^2$
+So 5 divides $b^2$, and therefore 5 divides b.
+Thus 5 is a common factor of a and b, which contradicts that they are co-prime.
+Hence, $\\sqrt5$ is irrational. **(1)**
+**Step 2: $\\frac1{\\sqrt5}$ is irrational.**
+Let us assume, to the contrary, that
+$\\frac1{\\sqrt5} = \\frac pq$
+where p and q are co-prime integers, $p \\ne 0$ and $q \\ne 0$.
+Taking reciprocals:
 $\\sqrt5 = \\frac qp$
-This is rational, which contradicts Step 1.
-Hence $\\dfrac1{\\sqrt5}$ is irrational. **(1)**`,{tip:'No "given that $\\sqrt5$ is irrational" in the question means you must prove it first; that part carries 2 of the 3 marks.'}),src:"CBSE 2025"},{...t(3,"A window measuring 156 cm by 216 cm is to be fitted with a grill made of identical square panels, as large as possible, that cover the window exactly with no gaps. Find the side of each square panel and the number of panels needed.",`**Rule:** the largest square that fits exactly along both sides has side = HCF of the two lengths.
+Since p and q are integers, $\\frac qp$ is rational, so $\\sqrt5$ would be rational, which contradicts Step 1.
+Hence, $\\frac1{\\sqrt5}$ is irrational. **(1)**`,{tip:'No "given that $\\sqrt5$ is irrational" in the question means you must prove it first; that part carries 2 of the 3 marks.'}),src:"CBSE 2025"},{...t(3,"A window measuring 156 cm by 216 cm is to be fitted with a grill made of identical square panels, as large as possible, that cover the window exactly with no gaps. Find the side of each square panel and the number of panels needed.",`**Rule:** the largest square that fits exactly along both sides has side = HCF of the two lengths.
 **Step 1:** By prime factorisation:
 $156 = 2^2\\times3\\times13$
 $216 = 2^3\\times3^3$ **(1)**
@@ -492,16 +544,19 @@ Multiplying by $\\sqrt5$:
 $2\\sqrt5\\times\\sqrt5 = 10$
 This is rational (and $\\sqrt5 < \\sqrt{20}$, while 5 is not irrational).
 Therefore, the answer is **(d)** $\\sqrt5$.`,"CBSE 2024"),{...t(3,"Prove that $\\dfrac{2 - \\sqrt3}{5}$ is an irrational number, given that $\\sqrt3$ is an irrational number.",`**Given:** $\\sqrt3$ is irrational.
-**To prove:** $\\dfrac{2 - \\sqrt3}{5}$ is irrational.
-**Proof:**
-Assume, to the contrary, that $\\frac{2 - \\sqrt3}{5}$ is rational:
-$\\frac{2 - \\sqrt3}{5} = \\frac ab$, where a and b are co-prime integers and $b \\ne 0$. **(½)**
-Then:
-$2 - \\sqrt3 = \\frac{5a}{b}$
-$\\sqrt3 = 2 - \\frac{5a}{b} = \\dfrac{2b - 5a}{b}$ **(1)**
-Since a and b are integers and $b \\ne 0$, $\\frac{2b - 5a}{b}$ is rational, so $\\sqrt3$ would be rational. **(1)**
-This contradicts the given fact that $\\sqrt3$ is irrational.
-Hence, $\\dfrac{2 - \\sqrt3}{5}$ is irrational. **(½)**`),src:"CBSE 2024"},{...t(2,"In a school, there are two sections of Class X. There are 40 students in the first section and 48 students in the second section. Determine the minimum number of books required for their class library so that they can be distributed equally among students of both sections.",`To distribute the books equally among 40 students or 48 students with none left over, the minimum number of books required is $\\text{LCM}(40, 48)$. **(½)**
+**To prove:** $\\frac{2 - \\sqrt3}5$ is irrational.
+**Proof (by contradiction):**
+Let us assume, to the contrary, that $\\frac{2 - \\sqrt3}5$ is rational.
+Then we can write
+$\\frac{2 - \\sqrt3}5 = \\frac ab$
+where a and b are co-prime integers and $b \\ne 0$. **(½)**
+Rearranging:
+$2 - \\sqrt3 = \\frac{5a}b$
+$\\sqrt3 = 2 - \\frac{5a}b = \\frac{2b - 5a}b$ **(1)**
+Since a and b are integers and $b \\ne 0$, $\\frac{2b - 5a}b$ is rational, so $\\sqrt3$ would be rational. **(1)**
+But this contradicts the given fact that $\\sqrt3$ is irrational.
+So our assumption is wrong.
+Hence, $\\frac{2 - \\sqrt3}5$ is irrational. **(½)**`),src:"CBSE 2024"},{...t(2,"In a school, there are two sections of Class X. There are 40 students in the first section and 48 students in the second section. Determine the minimum number of books required for their class library so that they can be distributed equally among students of both sections.",`To distribute the books equally among 40 students or 48 students with none left over, the minimum number of books required is $\\text{LCM}(40, 48)$. **(½)**
 By prime factorisation:
 $40 = 2^3\\times5$
 $48 = 2^4\\times3$ **(½)**
